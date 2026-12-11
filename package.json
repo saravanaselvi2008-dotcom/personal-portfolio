@@ -1,0 +1,25 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "description": "Full-stack personal portfolio website with HTML/CSS/JS frontend, Node.js/Express.js API, and PostgreSQL/SQLite persistence.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/api.test.js"
+  },
+  "keywords": [
+    "portfolio",
+    "fullstack",
+    "express",
+    "postgresql",
+    "sqlite"
+  ],
+  "author": "Saravana Selvi",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
