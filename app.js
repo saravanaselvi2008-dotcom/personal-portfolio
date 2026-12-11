@@ -310,6 +310,66 @@
     els.projectModal.hidden = false;
   }
 
+  const STATIC_FALLBACK_DATA = {
+    engine: 'Static Preview',
+    profile: {
+      full_name: 'Saravana Selvi',
+      headline: 'Full-Stack Developer & Software Engineer',
+      bio: 'Passionate developer building clean, database-backed web applications and object-oriented Java systems. Experienced with HTML, CSS, JavaScript, Node.js, Express.js, Java, and relational databases (PostgreSQL, MySQL, SQLite).',
+      location: 'India',
+      email: 'saravanaselvi2008@example.com',
+      github_url: 'https://github.com/saravanaselvi2008-dotcom',
+      linkedin_url: '',
+      resume_url: ''
+    },
+    skills: [
+      { id: 1, name: 'HTML5', category: 'Frontend', level: 92 },
+      { id: 2, name: 'CSS3', category: 'Frontend', level: 88 },
+      { id: 3, name: 'JavaScript (ES6+)', category: 'Frontend', level: 86 },
+      { id: 4, name: 'Node.js', category: 'Backend', level: 84 },
+      { id: 5, name: 'Express.js', category: 'Backend', level: 85 },
+      { id: 6, name: 'Java (OOP / JDBC)', category: 'Backend', level: 90 },
+      { id: 7, name: 'PostgreSQL', category: 'Database', level: 82 },
+      { id: 8, name: 'SQLite / MySQL', category: 'Database', level: 85 },
+      { id: 9, name: 'Git & GitHub', category: 'Tools', level: 88 }
+    ],
+    projects: [
+      {
+        id: 1,
+        title: 'Personal Portfolio Website',
+        summary: 'Full-stack personal portfolio with dynamic project, skill, profile, and contact management.',
+        description:
+          'Built with an HTML/CSS/JavaScript frontend, a RESTful Node.js + Express.js backend, and dual PostgreSQL/SQLite persistence. Includes category filtering, dark/light themes, live CRUD dashboard, and deployment configs for Heroku and Vercel.',
+        category: 'Full-Stack',
+        tech_stack: 'HTML5, CSS3, JavaScript, Node.js, Express.js, PostgreSQL, SQLite',
+        github_url: 'https://github.com/saravanaselvi2008-dotcom/personal-portfolio',
+        live_url: 'https://saravanaselvi2008-dotcom.github.io/personal-portfolio/'
+      },
+      {
+        id: 2,
+        title: 'BookNest — Library Management System',
+        summary: 'Layered Java & JDBC library application supporting book inventory, member limits, and automated fine calculation.',
+        description:
+          'A 3-tier console application built in Java using the DAO design pattern. Supports physical copy tracking, a 3-book borrowing limit per member, automated Rs. 2/day late fine calculation after 7 days, overloaded search, and relational database persistence (SQLite/MySQL/PostgreSQL).',
+        category: 'Backend',
+        tech_stack: 'Java, OOP, JDBC, DAO Pattern, SQLite, MySQL, Maven',
+        github_url: 'https://github.com/saravanaselvi2008-dotcom/java-project',
+        live_url: ''
+      },
+      {
+        id: 3,
+        title: 'CineBook — Movie Ticket Booking Counter',
+        summary: 'Object-oriented cinema ticket counter with live 5x8 seat maps, pricing tiers, coupons, and booking cancellation.',
+        description:
+          'Console-based movie ticket booking system featuring enum-driven pricing tiers (Regular, Premium, VIP), Bookable interface abstraction, 2D seat grids, coupon discounts, auto-generated booking IDs, all-or-nothing seat validation, and 80% refund cancellation logic.',
+        category: 'Backend',
+        tech_stack: 'Java, OOP, Enums, Interfaces, Automated Unit Tests',
+        github_url: 'https://github.com/saravanaselvi2008-dotcom',
+        live_url: ''
+      }
+    ]
+  };
+
   async function loadPortfolio() {
     try {
       const data = await apiFetch('/api/portfolio');
@@ -326,10 +386,21 @@
       renderProfile();
       renderSkills();
       renderProjects();
-    } catch (err) {
-      els.dbBadge.textContent = 'Backend Offline';
-      els.skillsGrid.innerHTML = `<p class="form-feedback error">Failed to load portfolio: ${escapeHtml(err.message)}</p>`;
-      els.projectsGrid.innerHTML = '';
+    } catch (_err) {
+      // Static hosting (e.g. GitHub Pages) has no Express API; render built-in showcase data cleanly
+      state.profile = STATIC_FALLBACK_DATA.profile;
+      state.skills = STATIC_FALLBACK_DATA.skills;
+      state.projects = STATIC_FALLBACK_DATA.projects;
+      state.dbEngine = 'Static';
+      state.requiresAdminKey = false;
+
+      els.dbBadge.textContent = 'GitHub Pages Preview';
+      els.statEngine.textContent = 'Static';
+      els.adminKeyBox.hidden = true;
+
+      renderProfile();
+      renderSkills();
+      renderProjects();
     }
   }
 
