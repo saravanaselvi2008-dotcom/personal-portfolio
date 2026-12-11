@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio | Full-Stack Developer</title>
+  <meta name="description" content="Full-stack personal portfolio showcasing projects, technical skills, and contact information." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brand-name">
+        <span class="brand-dot"></span>
+        <span>Portfolio</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-outline btn-sm" id="open-manage-btn">Manage Portfolio</button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-indicator"></span>
+            <span id="db-badge">Connected to Database</span>
+          </div>
+          <h1 class="hero-title" id="hero-name">Saravana Selvi</h1>
+          <p class="hero-headline" id="hero-headline">Full-Stack Developer &amp; Software Engineer</p>
+          <p class="hero-bio" id="hero-bio">
+            Passionate developer building clean, database-backed web and Java applications with a focus on solid architecture, intuitive interfaces, and reliable engineering.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <a href="#" class="btn btn-outline" id="hero-github" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          </div>
+          <div class="hero-meta" id="hero-meta"></div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="card-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot amber"></span>
+            <span class="terminal-dot green"></span>
+            <span class="card-label">stack.config.json</span>
+          </div>
+          <pre class="code-preview" id="stack-preview"><code>{
+  "frontend": ["HTML5", "CSS3", "JavaScript"],
+  "backend": ["Node.js", "Express.js", "Java"],
+  "database": ["PostgreSQL", "SQLite", "MySQL"],
+  "deployment": ["Vercel", "Heroku", "GitHub"]
+}</code></pre>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-projects">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-skills">0</span>
+              <span class="stat-label">Skills</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-engine">SQL</span>
+              <span class="stat-label">DB Engine</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Capabilities</span>
+            <h2>Technical Skills</h2>
+          </div>
+          <div class="filter-group" id="skill-filters" role="tablist" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn active" data-category="All">All</button>
+            <button type="button" class="filter-btn" data-category="Frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-category="Backend">Backend</button>
+            <button type="button" class="filter-btn" data-category="Database">Database</button>
+            <button type="button" class="filter-btn" data-category="Tools">Tools</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <p class="loading-text">Loading skills from database...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="filter-group" id="project-filters" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-category="All">All</button>
+            <button type="button" class="filter-btn" data-category="Full-Stack">Full-Stack</button>
+            <button type="button" class="filter-btn" data-category="Backend">Backend</button>
+            <button type="button" class="filter-btn" data-category="Frontend">Frontend</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <p class="loading-text">Loading projects from database...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow">Contact</span>
+          <h2>Let's Build Something Together</h2>
+          <p>
+            Have an opportunity, collaboration idea, or feedback on my projects? Send a message directly — submissions are stored securely in the backend database.
+          </p>
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+
+        <form class="contact-form card" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sender_name">Your Name</label>
+              <input type="text" id="sender_name" name="sender_name" placeholder="Jane Doe" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label for="sender_email">Email Address</label>
+              <input type="email" id="sender_email" name="sender_email" placeholder="jane@example.com" required maxlength="150" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required maxlength="150" />
+          </div>
+          <div class="form-group">
+            <label for="body">Message</label>
+            <textarea id="body" name="body" rows="4" placeholder="Tell me about your project or opportunity..." required maxlength="2000"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="contact-submit">Send Message</button>
+          <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> <span id="footer-name">Saravana Selvi</span>. Full-Stack Portfolio (HTML/CSS/JS + Express.js + PostgreSQL/SQLite).</p>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="modal-project-category">Full-Stack</span>
+          <h3 id="modal-project-title">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="close-project-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-summary" id="modal-project-summary"></p>
+        <div class="modal-description" id="modal-project-description"></div>
+        <div class="tag-list" id="modal-project-tags"></div>
+      </div>
+      <div class="modal-footer" id="modal-project-links"></div>
+    </div>
+  </div>
+
+  <!-- Portfolio Management Drawer / Modal -->
+  <div class="modal-backdrop" id="manage-modal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="manage-modal-title">
+      <div class="modal-header">
+        <h3 id="manage-modal-title">Manage Portfolio (Live Database CRUD)</h3>
+        <button type="button" class="icon-btn" id="close-manage-modal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-add-project">Add / Edit Project</button>
+        <button type="button" class="tab-btn" data-tab="tab-add-skill">Manage Skills</button>
+        <button type="button" class="tab-btn" data-tab="tab-edit-profile">Edit Profile</button>
+        <button type="button" class="tab-btn" data-tab="tab-messages">Messages</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group" id="admin-key-box" hidden>
+          <label for="admin-key-input">Admin Key (required when ADMIN_KEY is configured)</label>
+          <input type="password" id="admin-key-input" placeholder="Enter ADMIN_KEY" />
+        </div>
+
+        <!-- Tab 1: Add / Edit Project -->
+        <div class="tab-panel active" id="tab-add-project">
+          <form id="project-form" class="stack-form">
+            <input type="hidden" id="proj-id" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-title">Project Title</label>
+                <input type="text" id="proj-title" required placeholder="e.g. Cloud Task Manager" />
+              </div>
+              <div class="form-group">
+                <label for="proj-category">Category</label>
+                <select id="proj-category">
+                  <option value="Full-Stack">Full-Stack</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Frontend">Frontend</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="proj-summary">Short Summary</label>
+              <input type="text" id="proj-summary" required placeholder="One-line overview of what the project solves" />
+            </div>
+            <div class="form-group">
+              <label for="proj-description">Detailed Description</label>
+              <textarea id="proj-description" rows="3" required placeholder="Architecture, key features, and database design..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="proj-tech">Tech Stack (comma-separated)</label>
+              <input type="text" id="proj-tech" required placeholder="Node.js, Express.js, PostgreSQL, HTML, CSS" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-github">GitHub URL</label>
+                <input type="url" id="proj-github" placeholder="https://github.com/saravanaselvi2008-dotcom/..." />
+              </div>
+              <div class="form-group">
+                <label for="proj-live">Live Demo URL</label>
+                <input type="url" id="proj-live" placeholder="https://your-app.vercel.app" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="proj-submit-btn">Save Project</button>
+              <button type="button" class="btn btn-outline" id="proj-reset-btn">Clear</button>
+            </div>
+          </form>
+          <p class="form-feedback" id="project-form-feedback"></p>
+
+          <hr class="divider" />
+          <h4>Existing Projects</h4>
+          <div id="manage-projects-list" class="manage-list"></div>
+        </div>
+
+        <!-- Tab 2: Manage Skills -->
+        <div class="tab-panel" id="tab-add-skill">
+          <form id="skill-form" class="stack-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="skill-name">Skill Name</label>
+                <input type="text" id="skill-name" required placeholder="e.g. PostgreSQL" />
+              </div>
+              <div class="form-group">
+                <label for="skill-category">Category</label>
+                <select id="skill-category">
+                  <option value="Frontend">Frontend</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Database">Database</option>
+                  <option value="Tools">Tools</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="skill-level">Proficiency (%)</label>
+                <input type="number" id="skill-level" min="10" max="100" value="85" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Skill</button>
+          </form>
+          <p class="form-feedback" id="skill-form-feedback"></p>
+
+          <hr class="divider" />
+          <h4>Saved Skills</h4>
+          <div id="manage-skills-list" class="manage-list"></div>
+        </div>
+
+        <!-- Tab 3: Edit Profile -->
+        <div class="tab-panel" id="tab-edit-profile">
+          <form id="profile-form" class="stack-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-location">Location</label>
+                <input type="text" id="prof-location" placeholder="e.g. India" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prof-headline">Headline</label>
+              <input type="text" id="prof-headline" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-bio">Bio</label>
+              <textarea id="prof-bio" rows="3" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-email">Contact Email</label>
+                <input type="email" id="prof-email" />
+              </div>
+              <div class="form-group">
+                <label for="prof-github">GitHub URL</label>
+                <input type="url" id="prof-github" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-linkedin">LinkedIn URL</label>
+                <input type="url" id="prof-linkedin" />
+              </div>
+              <div class="form-group">
+                <label for="prof-resume">Resume URL</label>
+                <input type="url" id="prof-resume" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Profile</button>
+          </form>
+          <p class="form-feedback" id="profile-form-feedback"></p>
+        </div>
+
+        <!-- Tab 4: Messages -->
+        <div class="tab-panel" id="tab-messages">
+          <div class="messages-header">
+            <h4>Contact Submissions</h4>
+            <button type="button" class="btn btn-outline btn-sm" id="refresh-messages-btn">Refresh</button>
+          </div>
+          <div id="manage-messages-list" class="manage-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
